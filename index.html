@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portail d'arcade — Accédez à nos 3 jeux : Core Defense, Pirate Bastion et BowHero.">
+  <title>Cursed Arcade — Nos Jeux</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23080810'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='%239b59d0'>☠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- === FOND PARALLAX === -->
+  <div class="fond-parallax" aria-hidden="true">
+    <div class="layer-parallax layer-parallax--fond"></div>
+    <div class="layer-parallax layer-parallax--milieu"></div>
+    <div class="layer-parallax layer-parallax--bruit"></div>
+  </div>
+
+  <!-- === SECTION HERO === -->
+  <section class="section-hero" id="hero">
+    <div class="hero-contenu">
+      <p class="hero-tag">⚓ Trois malédictions. Trois arènes.</p>
+      <h1 class="hero-titre">Cursed<br><span class="hero-titre--accent">Arcade</span></h1>
+      <p class="hero-sous-titre">Choisis ton combat.</p>
+      <p class="hero-credits">Jeux & Applications web par <strong>PANFILI Michael</strong> & <strong>VERGNON Luan</strong></p>
+      <a href="#jeux" class="btn-scroll" id="btn-scroll" aria-label="Voir les jeux">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- === LISTE DES JEUX === -->
+  <main class="liste-jeux" id="jeux">
+
+    <!-- Jeu 1 — Core Defense -->
+    <section class="carte-jeu" id="jeu-core-defense">
+      <div class="jeu-numero" aria-hidden="true">01</div>
+      <div class="jeu-contenu">
+        <h2 class="jeu-titre">Core Defense</h2>
+        <p class="jeu-desc">
+          Arcade d'esquive inspirée d'Undertale. Contrôle une âme et survis à des vagues d'ennemis géométriques dans une arène fermée.
+        </p>
+        <div class="jeu-liens">
+          <a href="https://core-defense.vercel.app/" target="_blank" rel="noopener" class="lien-jeu lien-jeu--play" id="link-play-core">
+            <span>Jouer</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/MisterL63/Core-Defense-" target="_blank" rel="noopener" class="lien-jeu lien-jeu--repo" id="link-repo-core">
+            <span>GitHub</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6a3.2 3.2 0 00-1.3-1.7c-1.1-.7.1-.7.1-.7a2.5 2.5 0 011.8 1.2 2.5 2.5 0 003.4 1 2.5 2.5 0 01.8-1.6c-2.7-.3-5.5-1.3-5.5-5.9a4.6 4.6 0 011.2-3.2 4.3 4.3 0 01.1-3.2s1-.3 3.3 1.2a11.4 11.4 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 01.1 3.2 4.6 4.6 0 011.2 3.2c0 4.6-2.8 5.6-5.5 5.9a2.8 2.8 0 01.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jeu 2 — Pirate Bastion -->
+    <section class="carte-jeu" id="jeu-pirate-bastion">
+      <div class="jeu-numero" aria-hidden="true">02</div>
+      <div class="jeu-contenu">
+        <h2 class="jeu-titre">Pirate Bastion</h2>
+        <p class="jeu-desc">
+          Jeu 3D en Babylon.js. Défends une plage pirate avec un canon monté sur rail pendant que des bateaux de squelettes arrivent depuis la baie.
+        </p>
+        <div class="jeu-liens">
+          <a href="https://pirate-bastion.vercel.app/" target="_blank" rel="noopener" class="lien-jeu lien-jeu--play" id="link-play-pirate">
+            <span>Jouer</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/PyroClash/pirate-bastion" target="_blank" rel="noopener" class="lien-jeu lien-jeu--repo" id="link-repo-pirate">
+            <span>GitHub</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6a3.2 3.2 0 00-1.3-1.7c-1.1-.7.1-.7.1-.7a2.5 2.5 0 011.8 1.2 2.5 2.5 0 003.4 1 2.5 2.5 0 01.8-1.6c-2.7-.3-5.5-1.3-5.5-5.9a4.6 4.6 0 011.2-3.2 4.3 4.3 0 01.1-3.2s1-.3 3.3 1.2a11.4 11.4 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 01.1 3.2 4.6 4.6 0 011.2 3.2c0 4.6-2.8 5.6-5.5 5.9a2.8 2.8 0 01.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jeu 3 — BowHero -->
+    <section class="carte-jeu" id="jeu-bowhero">
+      <div class="jeu-numero" aria-hidden="true">03</div>
+      <div class="jeu-contenu">
+        <h2 class="jeu-titre">BowHero</h2>
+        <p class="jeu-desc">
+          Arcade en vue de dessus, Canvas HTML5, full vanilla JS. Incarne un archer survivant à 3 salles de zombies et squelettes.
+        </p>
+        <div class="jeu-liens">
+          <a href="https://bowhero.vercel.app/" target="_blank" rel="noopener" class="lien-jeu lien-jeu--play" id="link-play-bowhero">
+            <span>Jouer</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/PyroClash/bowhero" target="_blank" rel="noopener" class="lien-jeu lien-jeu--repo" id="link-repo-bowhero">
+            <span>GitHub</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6a3.2 3.2 0 00-1.3-1.7c-1.1-.7.1-.7.1-.7a2.5 2.5 0 011.8 1.2 2.5 2.5 0 003.4 1 2.5 2.5 0 01.8-1.6c-2.7-.3-5.5-1.3-5.5-5.9a4.6 4.6 0 011.2-3.2 4.3 4.3 0 01.1-3.2s1-.3 3.3 1.2a11.4 11.4 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 01.1 3.2 4.6 4.6 0 011.2 3.2c0 4.6-2.8 5.6-5.5 5.9a2.8 2.8 0 01.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === FOOTER === -->
+  <footer class="footer-page" id="footer">
+    <p class="footer-texte">Cursed Arcade — Applications webs — PANFILI Michael & VERGNON Luan</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

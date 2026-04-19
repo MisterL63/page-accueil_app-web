@@ -1,0 +1,421 @@
+/* =============================================
+   CURSED ARCADE — Feuille de style principale
+   Projet L3 — PANFILI Michael & VERGNON Luan
+   ============================================= */
+
+:root {
+  /* Couleurs */
+  --couleur-fond:       #080810;
+  --couleur-surface:    #0e0e1c;
+  --couleur-surface2:   #141428;
+  --couleur-bordure:    rgba(255, 255, 255, .06);
+  --couleur-texte:      #e8e6f0;
+  --couleur-texte-dim:  #8a87a0;
+  --violet-jjk:         #9b59d0;
+  --violet-glow:        rgba(155, 89, 208, .35);
+  --or-pirate:          #c9a84c;
+  --or-dim:             rgba(201, 168, 76, .20);
+
+  /* Polices */
+  --font-titre: 'Cinzel', serif;
+  --font-texte: 'Inter', system-ui, sans-serif;
+
+  /* Espacement */
+  --esp-xs: .5rem;
+  --esp-sm: 1rem;
+  --esp-md: 2rem;
+  --esp-lg: 4rem;
+  --esp-xl: 8rem;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--font-texte);
+  -webkit-font-smoothing: antialiased;
+  cursor: url('assets/images/cursor-64.png') 32 32, crosshair;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: inherit;
+}
+
+a, button, [role="button"] {
+  cursor: url('assets/images/cursor-64-red-eyes.png') 32 32, pointer;
+}
+
+/* Cursor yeux rouges au hover sur les elements interactifs */
+a:hover, button:hover, [role="button"]:hover,
+.lien-jeu:hover, .btn-scroll:hover {
+  cursor: url('assets/images/cursor-64-red-eyes.png') 32 32, pointer;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+::selection {
+  background: var(--violet-jjk);
+  color: #fff;
+}
+
+/* =============================================
+   FOND PARALLAX
+   ============================================= */
+
+.fond-parallax {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.layer-parallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.layer-parallax--fond {
+  background-image: url('assets/images/hero-bg.png');
+  opacity: .45;
+  transform: translateZ(0);
+}
+
+.layer-parallax--milieu {
+  background-image: url('assets/images/parallax-mid.png');
+  opacity: .20;
+  transform: translateZ(0);
+  mix-blend-mode: screen;
+}
+
+.layer-parallax--bruit {
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* =============================================
+   SECTION HERO (accueil)
+   ============================================= */
+
+.section-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Effet vignette sur le hero */
+.section-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, var(--couleur-fond) 85%);
+  pointer-events: none;
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding: var(--esp-md);
+}
+
+.hero-tag {
+  font-size: .85rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--or-pirate);
+  margin-bottom: var(--esp-sm);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: apparition .8s .3s ease forwards;
+}
+
+.hero-titre {
+  font-family: var(--font-titre);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: .95;
+  letter-spacing: .02em;
+  color: var(--couleur-texte);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .7), 0 0 60px rgba(155, 89, 208, .15);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: apparition .9s .5s ease forwards;
+}
+
+.hero-titre--accent {
+  display: block;
+  background: linear-gradient(135deg, var(--violet-jjk), #c56cf0, var(--or-pirate));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sous-titre {
+  margin-top: var(--esp-sm);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .8), 0 0 40px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: apparition .8s .75s ease forwards;
+}
+
+.hero-credits {
+  margin-top: var(--esp-md);
+  font-size: 1rem;
+  letter-spacing: .06em;
+  color: var(--couleur-texte);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .8), 0 0 40px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: apparition .8s .9s ease forwards;
+}
+
+.hero-credits strong {
+  color: var(--or-pirate);
+  font-weight: 700;
+}
+
+.btn-scroll {
+  display: inline-flex;
+  margin-top: var(--esp-lg);
+  color: var(--violet-jjk);
+  opacity: 0;
+  animation: apparition .8s 1s ease forwards, flottement 2.5s 1.8s ease-in-out infinite;
+  transition: color .3s;
+}
+.btn-scroll:hover { color: var(--or-pirate); }
+
+/* Animations */
+@keyframes apparition {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flottement {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* =============================================
+   LISTE DES JEUX
+   ============================================= */
+
+.liste-jeux {
+  position: relative;
+  z-index: 1;
+  padding: var(--esp-xl) 0;
+}
+
+/* Overlay sombre derriere les jeux pour la lisibilite */
+.liste-jeux::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(8, 8, 16, .75) 8%,
+    rgba(8, 8, 16, .85) 50%,
+    rgba(8, 8, 16, .75) 92%,
+    transparent 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Carte pour chaque jeu */
+.carte-jeu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 820px;
+  margin: 0 auto var(--esp-xl);
+  padding: var(--esp-md) var(--esp-md);
+  border-radius: 12px;
+  background: rgba(8, 8, 16, .55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(155, 89, 208, .08);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity .7s ease, transform .7s ease, background .4s, border-color .4s;
+}
+
+.carte-jeu:hover {
+  background: rgba(14, 14, 28, .7);
+  border-color: rgba(155, 89, 208, .18);
+}
+
+.carte-jeu.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gros numero a gauche */
+.jeu-numero {
+  font-family: var(--font-titre);
+  font-weight: 900;
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--violet-glow);
+  user-select: none;
+  flex-shrink: 0;
+  margin-right: var(--esp-md);
+  transition: -webkit-text-stroke-color .4s;
+}
+
+.carte-jeu:hover .jeu-numero {
+  -webkit-text-stroke-color: var(--or-dim);
+}
+
+.jeu-contenu {
+  flex: 1;
+  min-width: 0;
+}
+
+.jeu-titre {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: .02em;
+  margin-bottom: var(--esp-xs);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .5);
+  transition: color .3s, text-shadow .3s;
+}
+
+.carte-jeu:hover .jeu-titre {
+  color: var(--or-pirate);
+}
+
+.jeu-desc {
+  color: var(--couleur-texte-dim);
+  font-size: .95rem;
+  line-height: 1.65;
+  max-width: 480px;
+  margin-bottom: var(--esp-sm);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+}
+
+/* Separateur lumineux entre les jeux */
+.carte-jeu::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--esp-xl) * -.5);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet-glow), transparent);
+}
+.carte-jeu:last-child::after { display: none; }
+
+/* Liens (jouer + github) */
+
+.jeu-liens {
+  display: flex;
+  gap: var(--esp-sm);
+  flex-wrap: wrap;
+}
+
+.lien-jeu {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .65rem 1.3rem;
+  border-radius: 4px;
+  transition: background .3s, color .3s, box-shadow .3s, transform .2s;
+}
+
+.lien-jeu--play {
+  background: var(--violet-jjk);
+  color: #fff;
+  box-shadow: 0 0 0 0 var(--violet-glow);
+}
+.lien-jeu--play:hover {
+  background: #b06edf;
+  box-shadow: 0 0 24px var(--violet-glow);
+  transform: translateY(-2px);
+}
+
+.lien-jeu--repo {
+  background: var(--couleur-surface2);
+  color: var(--couleur-texte-dim);
+  border: 1px solid var(--couleur-bordure);
+}
+.lien-jeu--repo:hover {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
+  border-color: var(--or-dim);
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+
+.footer-page {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--esp-lg) var(--esp-md);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.footer-texte {
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(232, 230, 240, .95);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .55), 0 0 20px rgba(155, 89, 208, .12);
+}
+
+/* =============================================
+   CANVAS PARTICULES (overlay)
+   ============================================= */
+
+#canvas-particules {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 640px) {
+  .carte-jeu {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  .jeu-numero {
+    margin-right: 0;
+    margin-bottom: var(--esp-xs);
+    font-size: 4rem;
+  }
+  .jeu-liens { justify-content: center; }
+  .jeu-desc { max-width: 100%; }
+}
